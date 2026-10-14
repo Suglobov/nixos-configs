@@ -141,11 +141,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1788620674,
-        "narHash": "sha256-egNcBam1ppCPvJBvc30dgoqkMspKs4Laz6hsujXrUqM=",
+        "lastModified": 1791318324,
+        "narHash": "sha256-KCK35BZUO1hzT37zkeaZ6UjS0RSx1XeMYtC8xAh02UU=",
         "ref": "refs/heads/my-changes",
-        "rev": "fca19acb012dc1d4ab6cb41e3e3c34a5374b5163",
-        "revCount": 2859,
+        "rev": "7dc528bc76b6e426a81e1e573e7683a2dc3b7891",
+        "revCount": 2940,
         "type": "git",
         "url": "file:///mnt/data/programs/niri"
       },
@@ -277,22 +277,6 @@
         "type": "github"
       }
     },
-    "nixpkgs_7": {
-      "locked": {
-        "lastModified": 1769089682,
-        "narHash": "sha256-9yA/LIuAVQq0lXelrZPjLuLVuZdm03p8tfmHhnDIkms=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "078d69f03934859a181e81ba987c2bb033eebfc5",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NixOS",
-        "ref": "nixos-25.11",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
     "noctalia": {
       "inputs": {
         "nixpkgs": [
@@ -387,8 +371,7 @@
         "noctalia": "noctalia",
         "noctalia-v4": "noctalia-v4",
         "noctalia-v5": "noctalia-v5",
-        "walker": "walker",
-        "xwayland-satellite": "xwayland-satellite"
+        "walker": "walker"
       }
     },
     "rust-analyzer-src": {
@@ -405,27 +388,6 @@
         "owner": "rust-lang",
         "ref": "nightly",
         "repo": "rust-analyzer",
-        "type": "github"
-      }
-    },
-    "rust-overlay": {
-      "inputs": {
-        "nixpkgs": [
-          "xwayland-satellite",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1769222645,
-        "narHash": "sha256-gu6oZ86zLudBZMq8LL1qdtYt/S69GV5keQVXdvBrVSU=",
-        "owner": "oxalica",
-        "repo": "rust-overlay",
-        "rev": "22da29e7f3d8cff75009cbbcf992c7cb66920cfd",
-        "type": "github"
-      },
-      "original": {
-        "owner": "oxalica",
-        "repo": "rust-overlay",
         "type": "github"
       }
     },
@@ -516,26 +478,6 @@
         "owner": "abenz1267",
         "repo": "walker",
         "rev": "42b3ed88abf50bc52638fb2835b7f17e3ea3ac4c",
-        "type": "github"
-      }
-    },
-    "xwayland-satellite": {
-      "inputs": {
-        "nixpkgs": "nixpkgs_7",
-        "rust-overlay": "rust-overlay"
-      },
-      "locked": {
-        "lastModified": 1784679892,
-        "narHash": "sha256-Mb7jpqnrcYCfNSItIkkHpuR3YxWFxPuIBfcwNKlRBkk=",
-        "owner": "Supreeeme",
-        "repo": "xwayland-satellite",
-        "rev": "8d135d3b2854b30fd01ea6cd6c27e523dd50a839",
-        "type": "github"
-      },
-      "original": {
-        "owner": "Supreeeme",
-        "ref": "v0.8.2",
-        "repo": "xwayland-satellite",
         "type": "github"
       }
     }

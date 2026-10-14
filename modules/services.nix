@@ -3,12 +3,12 @@
 {
 	hardware.steam-hardware.enable = true;
 	hardware.graphics.enable = true;
-	hardware.graphics.extraPackages = with pkgs; [
-		mesa
-		intel-media-driver
-		libva
-		libva-vdpau-driver
-	];
+	# hardware.graphics.extraPackages = with pkgs; [
+	# 	mesa
+	# 	intel-media-driver
+	# 	libva
+	# 	libva-vdpau-driver
+	# ];
 	hardware.uinput.enable = true;
 	# hardware.bluetooth.enable = true;
 	# hardware.bluetooth.powerOnBoot = true;
@@ -25,7 +25,7 @@
 	hardware.enableAllFirmware = true;	# Загружает закрытые драйверы для Bluetooth-чипов
 
 	security.polkit.enable = true;
-
+	security.polkit.enablePkexecWrapper = true;
 
 	virtualisation.docker.enable = true;
 
@@ -35,17 +35,41 @@
 	services.gvfs.enable = true;
 	services.resolved.enable = true;
 	services.upower.enable = true;
-	services.power-profiles-daemon.enable = true;
+	services.power-profiles-daemon.enable = false;	#	управления питанием
+	services.tlp = {	#	управления питанием
+		enable = true;
+		settings = {
+			TLP_DEFAULT_MODE = "AC";
+			TLP_PERSISTENT_DEFAULT = 1;
+			DEVICES_TO_ENABLE_ON_STARTUP = "bluetooth";
+			# TLP_PD_ENABLE = true; # Включаем эмуляцию power-profiles-daemon
+			# --- НАСТРОЙКИ БАТАРЕИ (IdeaPad: только 0 или 1) ---
+			START_CHARGE_THRESH_BAT0 = 0;	# не используется на IdeaPad, но TLP требует
+			STOP_CHARGE_THRESH_BAT0 = 1;	# 1 = включить режим сохранения (~60%), 0 = выключить
+			# --- НАСТРОЙКИ ПРОЦЕССОРА ---
+			# При питании от сети — максимальная производительность
+			CPU_SCALING_GOVERNOR_ON_AC = "performance";
+			CPU_ENERGY_PERF_POLICY_ON_AC = "performance";
+			CPU_BOOST_ON_AC = 1;              # ← включить турбо-буст от сети
+			CPU_HWP_DYN_BOOST_ON_AC = 1;      # ← динамический буст HWP
+			CPU_MAX_PERF_ON_AC = 100;         # ← разрешить 100% производительности (до 4.6 ГГц)
+			# При питании от батареи — энергосбережение (или тоже performance, если хотите)
+			CPU_SCALING_GOVERNOR_ON_BAT = "powersave";
+			CPU_ENERGY_PERF_POLICY_ON_BAT = "balance_power";
+			CPU_BOOST_ON_BAT = 0;
+			CPU_MAX_PERF_ON_BAT = 80;         # ← от батареи ограничить до 80%
+			# Отключаем агрессивное энергосбережение PCIe и USB (иногда вызывает лаги)
+			PCIE_ASPM_ON_AC = "performance";
+			PCIE_ASPM_ON_BAT = "powersave";
+		};
+	};
 	services.udev.packages = with pkgs; [
 		game-devices-udev-rules # Огромная база правил для DualShock, Xbox, Nintendo и китайских реплик
 	];
-	# services.udev.extraRules = ''
-	#		# Первый геймпад на порту 1-3
-	#		SUBSYSTEM=="input", KERNELS=="1-3:1.0", ATTR{name}="usb gamepad 1"
+	services.udev.extraRules = ''
+		SUBSYSTEM=="power_supply", ACTION=="change", RUN+="${pkgs.systemd}/bin/systemctl restart tlp.service"
+	'';
 
-	#		# Второй геймпад на порту 1-1
-	#		SUBSYSTEM=="input", KERNELS=="1-1:1.0", ATTR{name}="usb gamepad 2"
-	# '';
 	services.dbus.enable = true;
 	services.udisks2.enable = true;
 
@@ -53,12 +77,21 @@
 		enable = true;
 		keyboards.default = {
 			configFile = "/home/${username}/.config/kanata/kanata.kbd";
+			# Ждём, пока BT-устройство станет готовым (иначе не успевает зарегистрироваться)
+			extraArgs = [ "--wait-device-ms" "2000" ];
 		};
 	};
-	systemd.services.kanata-default.serviceConfig = {
-		ProtectHome = lib.mkForce false;
-		DynamicUser = lib.mkForce false;
-		User = username;
+	systemd.services.kanata-default = {
+		after = [ "mnt-data.mount" "bluetooth.target" ];
+		wants = [ "mnt-data.mount" "bluetooth.target" ];
+		serviceConfig = {
+			ProtectHome	= lib.mkForce false;
+			DynamicUser	= lib.mkForce false;
+			User		= username;
+			Restart		= "always";
+			RestartSec	= "1s";
+			SupplementaryGroups = [ "input" "uinput" ];
+		};
 	};
 
 	# services.input-remapper = {

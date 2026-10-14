@@ -1,17 +1,23 @@
 return {
-  {
-    "folke/snacks.nvim",
-    opts = {
-      picker = {
-        sources = {
-          explorer = {
-            -- Включаем скрытые файлы (.env, .gitignore и т.д.) по умолчанию
-            hidden = true,
-            -- Включаем файлы, которые игнорируются гитом (БЕЗ этого .env не появится, если он в .gitignore)
-            ignored = true,
-          },
-        },
-      },
-    },
-  },
+	{
+		"folke/snacks.nvim",
+		opts = {
+			picker = {
+				sources = {
+					explorer = {
+						hidden = true,
+						ignored = true,
+					},
+					grep = {
+						hidden = true,
+						ignored = true,
+					},
+					files = {
+						hidden = true,
+						ignored = true,
+					},
+				},
+			},
+		},
+	},
 }

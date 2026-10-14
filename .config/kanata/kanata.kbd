@@ -1,69 +1,188 @@
 (defcfg
-  process-unmapped-keys yes
-	;; Чем завершать hex-код: space или enter
-	;; linux-unicode-termination enter
+	process-unmapped-keys	yes
+	log-layer-changes	yes
+	linux-continue-if-no-devs-found yes
+	;;	Чем	завершать	hex-код:	space	или	enter
+	;;	linux-unicode-termination	enter
 )
 
 (defsrc
-	esc  f1   f2   f3   f4   f5   f6   f7   f8   f9   f10  f11  f12
-	grv  1    2    3    4    5    6    7    8    9    0    -    =   bspc
-	tab  q    w    e    r    t    y    u    i    o    p    [    ]   \
-	caps a    s    d    f    g    h    j    k    l    ;    '    ret
-	lsft z    x    c    v    b    n    m    ,    .    /    rsft
-	lctl lmet lalt           spc            ralt rmet cmp  rctl
+	esc		f1		f2		f3	f4	f5	f6	f7	f8	f9	f10	f11	f12
+	grv		1			2			3		4		5		6		7		8		9		0		-		=		bspc
+	tab		q			w			e		r		t		y		u		i		o		p		[		]		\
+	caps	a			s			d		f		g		h		j		k		l		;		'		ret
+	lsft	z			x			c		v		b		n		m		,		.		/		rsft
+	lctl	lmet	lalt				spc			ralt	rmet	cmp		rctl
 )
 
 (defvar
-	tap-time 150
-	hold-time 200
+	tap-time	150
+	hold-time	200
 )
 
 (defalias
-	;; Левая рука
-	a (tap-hold $tap-time $hold-time a lsft)	;; A → Shift
-	s (tap-hold $tap-time $hold-time s lctl)	;; S → Ctrl
-	d (tap-hold $tap-time $hold-time d lalt)	;; D → Alt
-	f (tap-hold $tap-time $hold-time f lmet)	;; F → Super
-	;; Правая рука (зеркально)
-	j (tap-hold $tap-time $hold-time j rmet)	;; J → Super
-	k (tap-hold $tap-time $hold-time k ralt)	;; K → Alt
-	l (tap-hold $tap-time $hold-time l rctl)	;; L → Ctrl
-	; (tap-hold $tap-time $hold-time ; rsft)	;; ; → Shift
+	;;	Левая	рука
+	;; a	(tap-hold	$tap-time	$hold-time	a	lsft)	;;	a	→	Shift
+	;; s	(tap-hold	$tap-time	$hold-time	s	lctl)	;;	s	→	Ctrl
+	;; d	(tap-hold	$tap-time	$hold-time	d	lalt)	;;	d	→	Alt
+	;; f	(tap-hold	$tap-time	$hold-time	f	lmet)	;;	f	→	Super
+	;;	Правая	рука	(зеркально)
+	;; j	(tap-hold	$tap-time	$hold-time	j	rmet)	;;	j	→	Super
+	;; k	(tap-hold	$tap-time	$hold-time	k	ralt)	;;	k	→	Alt
+	;;	l	(tap-hold	$tap-time	$hold-time	l	rctl)	;;	l	→	Ctrl
+	;; ;	(tap-hold	$tap-time	$hold-time	;	rsft)	;;	;	→	Shift
+	th-l	(tap-hold	$tap-time	$hold-time	l	rctl)	;;	l	→	Ctrl
+
+	;;	в	base:	1	тап	=	`,	2	тапа	=	войти	в	ru
+	;; grv-dance-to-ru-exp	(tap-dance	200	(
+	;; 	grv
+	;; 	(layer-switch	ru)
+	;; ))
+	;; ;;	в	ru:	1	тап	=	ничего,	2	тапа	=	выход	в	base
+	;; grv-dance-to-base	(tap-dance	200	(
+	;; 	grv
+	;; 	(layer-switch	base)
+	;; ))
 )
 
-(deflayermap (base)
-	;; a @a
-	;; s @s
-	;; d @d
-	;; f @f
-	;; j @j
-	;; k @k
-	;; l @l
-	;; ; @;
-
-	;; тап — нажатие, держишь — слой nav
-	ralt (tap-hold $tap-time $hold-time ralt (layer-while-held nav))
+(defoverrides
+	(homepage)	(esc)
+	(power)	(del)
+	(sleep)	(del)
 )
-(deflayermap (nav)
-	h left
-	j down
-	k up
-	l right
-	n home
-	m pgdn
-	, pgup
-	. end
 
-	a left
-	s down
-	d up
-	f right
-	z home
-	c pgup
-	x pgdn
-	v end
-
-	;; Полезные добавки по желанию:
-	;; c C-left   ;; прыжок по словам
-	;; v C-right
+(defchords
+	padlock-fix
+	30
+	(lmet)	lmet
+	(l)	@th-l
+	(lmet	l)	del
 )
+
+(deftemplate	padlock-bindings	()
+	lmet	(chord	padlock-fix	lmet)
+	l	(chord	padlock-fix	l)
+)
+
+;; (defchords
+;; 	ru-exp
+;; 	60
+;; 	(q)	q	(w)	w	(e)	e	(r)	r
+;; 	(a)	a	(s)	s	(d)	d	(f)	f
+;; 	(z)	z	(x)	x	(c)	c	(v)	v
+;; 	(q	w)	f
+;; 	(q	e)	,
+;; 	(q	r)	d
+;; 	(q	s)	u
+;; 	(q	d)	l
+;; 	(q	f)	t
+;; 	(q	w	e)	grv
+;; 	(q	v)	;
+;; 	(a	e)	p
+;; 	(a	r)	b
+;; 	(a	s)	q
+;; 	(a	d)	r
+;; 	(a	f)	k
+;; 	(a	c)	v
+;; 	(a	v)	y
+;; 	(z	d)	j
+;; 	(z	f)	g
+;; 	(z	x)	h
+;; 	(z	c)	c
+;; 	(z	v)	n
+;; 	(w	e)	e
+;; 	(w	r)	a
+;; 	(w	d)	[
+;; 	(w	f)	w
+;; 	(w	v)	x
+;; 	(s	d)	i
+;; 	(s	f)	o
+;; 	(s	c)	]
+;; 	(s	v)	s
+;; 	(x	c)	m
+;; 	(x	c	v)	'
+;; 	(w	e	r)	.
+;; 	(s	d	f)	z
+;; )
+
+(deflayermap	(base)
+	(template-expand	padlock-bindings)
+	;;	a	@a
+	;;	s	@s
+	;;	d	@d
+	;;	f	@f
+	;;	j	@j
+	;;	k	@k
+	;;	l	@l
+	;;	;	@;
+
+	;;	тап	—	нажатие,	держишь	—	слой	nav
+	ralt	(tap-hold	$tap-time	$hold-time	ralt	(layer-while-held	nav))
+	;; grv	(tap-hold	$tap-time	$hold-time	grv	(layer-while-held	num))
+	;; grv	(tap-hold	$tap-time	$hold-time	@grv-dance	(layer-while-held	num))
+	;; grv (tap-dance	200	(
+	;; 	grv
+	;; 	(layer-toggle	ru)
+	;; ))
+
+	;; grv	@grv-dance-to-ru-exp
+)
+
+(deflayermap	(num)
+	;; lmet	(chord	padlock-fix	lmet)
+	;; l	(chord	padlock-fix	l)
+
+	spc	0
+	m	1
+	,	2
+	.	3
+	j	4
+	k	5
+	l	6
+	u	7
+	i	8
+	o	9
+)
+
+(deflayermap	(nav)
+	;; lmet	(chord	padlock-fix	lmet)
+	;; l	(chord	padlock-fix	l)
+
+	h	left
+	j	down
+	k	up
+	l	right
+	n	home
+	m	pgdn
+	,	pgup
+	.	end
+
+	a	left
+	s	down
+	d	up
+	f	right
+	z	home
+	c	pgup
+	x	pgdn
+	v	end
+)
+
+;; (deflayermap	(ru)
+;; 	grv	@grv-dance-to-base
+
+;; 	lmet	(chord	padlock-fix	lmet)
+;; 	l	(chord	padlock-fix	l)
+
+;; 	q	(chord	ru-exp	q)
+;; 	w	(chord	ru-exp	w)
+;; 	e	(chord	ru-exp	e)
+;; 	r	(chord	ru-exp	r)
+;; 	a	(chord	ru-exp	a)
+;; 	s	(chord	ru-exp	s)
+;; 	d	(chord	ru-exp	d)
+;; 	f	(chord	ru-exp	f)
+;; 	z	(chord	ru-exp	z)
+;; 	x	(chord	ru-exp	x)
+;; 	c	(chord	ru-exp	c)
+;; 	v	(chord	ru-exp	v)
+;; )

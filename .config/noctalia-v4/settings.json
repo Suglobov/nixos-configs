@@ -112,10 +112,6 @@
                     "usePadding": true
                 },
                 {
-                    "id": "Spacer",
-                    "width": 20
-                },
-                {
                     "defaultSettings": {
                     },
                     "id": "plugin:kde-connect"
@@ -225,17 +221,6 @@
                         "removeMargins": false
                     },
                     "id": "plugin:privacy-indicator"
-                }
-            ],
-            "right": [
-                {
-                    "clockColor": "none",
-                    "customFont": "Sans Serif",
-                    "formatHorizontal": "HH:mm:ss",
-                    "formatVertical": "HH:mm:ss  yyyy-MM-dd, MMMM, ddd",
-                    "id": "Clock",
-                    "tooltipFormat": "yyyy-MM-dd, MMMM, ddd",
-                    "useCustomFont": false
                 },
                 {
                     "colorizeSystemIcon": "none",
@@ -258,9 +243,16 @@
                     "useDistroLogo": false
                 },
                 {
-                    "id": "Spacer",
-                    "width": 20
-                },
+                    "clockColor": "none",
+                    "customFont": "Sans Serif",
+                    "formatHorizontal": "HH:mm:ss",
+                    "formatVertical": "HH:mm:ss  yyyy-MM-dd, MMMM, ddd",
+                    "id": "Clock",
+                    "tooltipFormat": "yyyy-MM-dd, MMMM, ddd",
+                    "useCustomFont": false
+                }
+            ],
+            "right": [
                 {
                     "displayMode": "alwaysShow",
                     "iconColor": "none",
@@ -331,6 +323,12 @@
                     "showCapsLock": true,
                     "showNumLock": true,
                     "showScrollLock": true
+                },
+                {
+                    "defaultSettings": {
+                        "preservationMode": 0
+                    },
+                    "id": "plugin:ideapad-battery-health"
                 }
             ]
         }
@@ -339,7 +337,7 @@
         "backlightDeviceMappings": [
         ],
         "brightnessStep": 5,
-        "enableDdcSupport": false,
+        "enableDdcSupport": true,
         "enforceMinimum": true
     },
     "calendar": {
@@ -757,7 +755,7 @@
         "diskCriticalThreshold": 90,
         "diskWarningThreshold": 80,
         "enableDgpuMonitoring": false,
-        "externalMonitor": "foot -e btop",
+        "externalMonitor": "kitty -e btop",
         "gpuCriticalThreshold": 90,
         "gpuWarningThreshold": 80,
         "memCriticalThreshold": 90,

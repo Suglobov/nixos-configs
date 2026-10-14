@@ -10,17 +10,17 @@
 		fish
 		yazi
 		home-manager
+		ripgrep
 		# amneziawg-tools
 		# amnezia-vpn
 		fuse
 		fuse3
 		at-spi2-core
-		xwayland-satellite	# xwayland для wayland без root (0.8.2 из flake, см. overlay в flake.nix)
+		xwayland-satellite	# rootless XWayland из nixpkgs (0.8.3), нужен niri для запуска X11-приложений (Steam и т.п.)
 	];
 	environment.sessionVariables = {
 		# QS_ICON_THEME = "Tela";
 	};
-
 
 	programs.niri.enable = true;
 	programs.fish.enable = true;

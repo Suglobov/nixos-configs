@@ -19,7 +19,9 @@ binds {
 	// Print { spawn-sh "grim -g \"$(slurp -w 2 -c '#00FF00FF')\" - | satty --filename -"; }
 	// Print { spawn-sh "rm -f /tmp/niri-screenshot.png && niri msg action screenshot && while [ ! -f /tmp/niri-screenshot.png ]; do sleep 0.05; done && satty -f /tmp/niri-screenshot.png"; }
 	Print { screenshot; } // скриншот от niri
+	Mod+P { screenshot; } // скриншот от niri
 	Alt+Print { spawn-sh "wl-paste | satty -f -"; } // открывает satty из буфера обмена
+	Mod+Alt+P { spawn-sh "wl-paste | satty -f -"; } // открывает satty из буфера обмена
 
 	// Видео выделенной области запуск и следующая команда остановка
 	Shift+Print { spawn-sh "wf-recorder -g \"$(slurp -w 2 -c '#00FF00FF')\" -f ~/Videos/recording_$(date +%Y-%m-%d_%H-%M-%S).mp4"; }

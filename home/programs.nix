@@ -9,7 +9,7 @@
 		}];
 		packages = [
 			"app.zen_browser.zen"	#	браузер
-			"com.adobe.Flash-Player-Projector"	#	открывать swf файлы
+			# "com.adobe.Flash-Player-Projector"	#	открывать swf файлы
 			# "com.github.marhkb.Pods"	#	для docker
 			# "com.github.sdv43.whaler"	#	для docker
 			# "com.github.taiko2k.tauonmb"	#	аудио плеер
@@ -52,6 +52,9 @@
 			# "org.kde.kate"	#	текстовый редактор
 			# "org.kde.kwrite"	#	текстовый редактор
 			# "org.notepadng.Notepadng"	#	текстовый редактор
+			"io.github.Qalculate.qalculate-qt"	#	калькулятор
+			# "net.imaginaryinfinity.Squiid"	#	калькулятор
+			"net.codelogistics.clicker"	#	кликер
 		];
 		overrides.settings = {
 			global = {
@@ -197,6 +200,7 @@
 		cmus	#	аудио плеер
 		dbeaver-bin	#	подключаться к базам данных
 		desktop-file-utils	# помощник для .desktop
+		devenv	#	среда разработки в папке
 		direnv	#	перменные окружения в директории
 		duf	#	свободное место на диске
 		dust	#	свободное место на диске

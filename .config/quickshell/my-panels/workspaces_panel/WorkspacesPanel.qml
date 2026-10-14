@@ -11,15 +11,26 @@ PanelWindow {
 
 	property int panelHeight: 31
 
-	WlrLayershell.layer: WlrLayer.Overlay
+	// WlrLayershell.layer: WlrLayer.Overlay
+	WlrLayershell.layer: WlrLayer.Top
 
 	anchors.top: true
 
 	// exclusiveZone: -panelHeight
-	// exclusionMode: ExclusionMode.Ignore
+	exclusionMode: ExclusionMode.Ignore
 	implicitWidth: contentContainer.width
 	implicitHeight: panelHeight
 	color: 'transparent'
+
+	// Трюк для поднятия z-order внутри слоя Top
+	property bool isMapped: false
+	visible: isMapped
+	Timer {
+			interval: 500
+			running: true
+			repeat: false
+			onTriggered: workspacesPanel.isMapped = true
+	}
 
 	Rectangle {
 		id: contentContainer

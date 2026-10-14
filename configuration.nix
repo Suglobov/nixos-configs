@@ -20,9 +20,27 @@
 	boot.loader.systemd-boot.enable = true;
 	boot.loader.efi.canTouchEfiVariables = true;
 	boot.kernel.sysctl = {
-    "net.ipv4.ip_forward" = 1;
-    "net.ipv6.conf.all.forwarding" = 1;
+		"net.ipv4.ip_forward" = 1;
+		"net.ipv6.conf.all.forwarding" = 1;
+		"vm.swappiness" = 10;
+		"vm.vfs_cache_pressure" = 50;
+		"vm.dirty_ratio" = 15;
+		"vm.dirty_background_ratio" = 5;
   };
+	boot.kernelParams = [
+		"usbcore.autosuspend=-1"
+		"i915.enable_psr=0"
+		"i915.enable_dc=0"	#	ОТКЛЮЧАЕМ DISPLAY C-STATES
+		"i915.enable_fbc=0"	#	ОТКЛЮЧАЕМ FRAME BUFFER COMPRESSIONa
+		"i915.enable_rc6=0"	#	ОТКЛЮЧАЕМ RC6 (фикс зависаний Intel при выключенных экранах)
+		"intel_idle.max_cstate=1"
+	];
+
+	# Аппаратный watchdog: при зависании система сама перезагрузится (вместо ручного power-off)
+	systemd.settings.Manager = {
+		RuntimeWatchdogSec = "30s";
+		RebootWatchdogSec = "10min";
+	};
 
 	fileSystems."/mnt/data" = {
 		device = "/dev/disk/by-uuid/35fc781b-8e0d-4164-97cf-e94a17439ef2";
@@ -35,7 +53,8 @@
 
 	zramSwap = {
 		enable = true;
-		memoryPercent = 50;
+		memoryPercent = 25;
+		algorithm = "zstd";
 	};
 
 	nix.gc = {
@@ -46,11 +65,11 @@
 	nix.settings.auto-optimise-store = true;
 
 	# Define a user account. Don't forget to set a password with ‘passwd’.
-	users.users.${username} = {
+		users.users.${username} = {
 		isNormalUser = true;
 		description = username;
 		home = "/home/${username}";
-		extraGroups = [ 
+		extraGroups = [
 			"audio"
 			"docker"
 			"games"
@@ -63,8 +82,9 @@
 			"video"
 			"wheel"
 			"ydotool"
+			"lenovoctl"
 		];
-		packages = with pkgs; [];
+		packages = with pkgs; [ msr-tools ];
 		shell = pkgs.fish;
 	};
 

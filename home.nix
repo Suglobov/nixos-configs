@@ -28,6 +28,7 @@
 
 	home.sessionVariables = {
 		MOZ_ENABLE_WAYLAND = "1";
+		# QSG_RHI_BACKEND = "vulkan";
 		# GTK_USE_PORTAL = "1";
 		# QS_ICON_THEME = "Papirus";
 		# XCURSOR_THEME = "Banana";
