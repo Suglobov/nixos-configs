@@ -1,0 +1,11 @@
+#!/bin/sh
+f="$HOME/.config/niri/input.kdl"
+if grep -q 'options "grp:caps_toggle,lv3:ralt_switch"' "$f"; then
+    sed -i 's/options "grp:caps_toggle,lv3:ralt_switch"/options "lv3:ralt_switch,grp:caps_toggle"/' "$f"
+elif grep -q 'options "lv3:ralt_switch,grp:caps_toggle"' "$f"; then
+    sed -i 's/options "lv3:ralt_switch,grp:caps_toggle"/options "grp:caps_toggle,lv3:ralt_switch"/' "$f"
+else
+    echo "kb-reload: строка options не найдена в input.kdl" >&2
+    exit 1
+fi
+echo "kb-reload: niri перечитал $HOME/.config/xkb/symbols"

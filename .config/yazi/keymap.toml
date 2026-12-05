@@ -388,6 +388,35 @@ for  = "unix"
 run  = 'shell "$SHELL" --block'
 desc = "Open $SHELL here"
 
+# Copy selected files to the system clipboard while yanking. Wayland version (Thanks to @hurutparittya for sharing it in the Discord server)
+# [[mgr.prepend_keymap]]
+# on  = "y"
+# run = [ 'shell -- for path in %s; do echo "file://$path"; done | wl-copy -t text/uri-list', "yank" ]
+# Cut selected files to the system clipboard while yanking (cut). Wayland version
+# [[mgr.prepend_keymap]]
+# on  = "x"
+# run = [ 'shell -- for path in %s; do echo "file://$path"; done | wl-copy -t text/uri-list', "yank --cut" ]
+# desc = "Cut selected files (copy to system clipboard + cut)"
+
+
+# Copy yanked files to the system clipboard
+[[mgr.prepend_keymap]]
+on  = "y"
+run = [ "yank", 'plugin sys-clipboard -- --action=copy' ]
+desc = "Yank selected files (copy)"
+
+# Keep behaviour consistent with cut
+[[mgr.prepend_keymap]]
+on  = "x"
+run = [ "yank --cut", 'plugin sys-clipboard -- --action=copy' ]
+desc = "Yank selected files (cut)"
+
+# Paste files from the system clipboard into the current directory
+[[mgr.prepend_keymap]]
+on  = "<C-p>"
+run = [ 'plugin sys-clipboard -- --action=paste' ]
+desc = "Paste yanked system clipboard files"
+
 
 # Copy yanked files to the system clipboard
 # [[mgr.prepend_keymap]]

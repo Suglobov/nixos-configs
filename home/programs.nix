@@ -1,4 +1,8 @@
 { config, pkgs, inputs, username, ... }:
+let
+  # Сохраняем архитектуру в короткую переменную
+  system = pkgs.stdenv.hostPlatform.system;
+in
 {
 	services.flatpak = {
 		enable = true;
@@ -30,13 +34,13 @@
 			# "org.kde.ktouch"	#	клавиатурный тренажер
 			# "org.pipewire.Helvum"	#	для PipeWire
 			# "org.rncbc.qpwgraph"	#	для PipeWire
-			"org.telegram.desktop"	#	мессенджер
+			# "org.telegram.desktop"	#	мессенджер
 			# "org.vinegarhq.Sober"	#	roblax
 			# "org.xfce.mousepad"	#	текстовый редактор
 			# "page.codeberg.JakobDev.jdSystemMonitor"	#	системный монитор
 			"rs.ruffle.Ruffle"	#	открывать swf файлы
 			"ru.linux_gaming.PortProton"	#	запуск игра в linux
-			"space.bigrat.mocktail"	#	roblax
+			# "space.bigrat.mocktail"	#	roblax
 			# "io.github.alamahant.Jasmine"	# запускатель сайтов и сессий
 			"im.fluffychat.Fluffychat"	# matrix чат
 			"org.mozilla.thunderbird_esr"	# matrix чат
@@ -54,7 +58,7 @@
 			# "org.notepadng.Notepadng"	#	текстовый редактор
 			"io.github.Qalculate.qalculate-qt"	#	калькулятор
 			# "net.imaginaryinfinity.Squiid"	#	калькулятор
-			"net.codelogistics.clicker"	#	кликер
+			# "net.codelogistics.clicker"	#	кликер
 		];
 		overrides.settings = {
 			global = {
@@ -99,12 +103,9 @@
 		package = pkgs.yazi.override {
 			_7zz = pkgs._7zz-rar; # Включает поддержку RAR внутри Yazi
 		};
-		# plugins = {
-		#		"clipboard" = builtins.fetchGit {
-		#			url = "https://github.com/XYenon/clipboard.yazi.git";
-		#			rev = "0ac03203a88a6ca85539378fbb1b73b75fe8521e";
-		#		};
-		# };
+		plugins = {
+      sys-clipboard = pkgs.yaziPlugins.clipboard;
+    };
 		# initLua = ''
 		# '';
 	};
@@ -121,41 +122,50 @@
 	# programs.vicinae.enable = true;	#	запуск программ и многое другое
 
 	home.packages = with pkgs; [
+		_7zz-rar	#	архивато rar
+		(appimage-run.override { extraPkgs = pkgs: [ pkgs.libepoxy ]; })
+		(libinput.override { eventGUISupport = true; })	#	инструмент для работы с устройствами ввода
 		#			hash = "sha256-eFEjCCniMCKeWU0PcZNv+tDYe08SLFPjRplyPY8OFt4=";
 		#			owner = "Supreeeme";
 		#			repo = "xwayland-satellite";
 		#			rev = "v${version}";
+		#		};
 		#		#		inherit src;
 		#		#		name = "${oldAttrs.pname}-${version}-vendor.tar.gz";
 		#		#		outputHash = "sha256-BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB=";
-		#		# cargoDeps = oldAttrs.cargoDeps.overrideAttrs (pkgs.lib.const {
 		#		# });
 		#		# Если замена исходников требует обновления зависимостей Cargo (для Rust)
+		#		# cargoDeps = oldAttrs.cargoDeps.overrideAttrs (pkgs.lib.const {
 		#		src = pkgs.fetchFromGitHub {
 		#		version = "0.8.3";
-		#		};
 		#	carbonyl	#	браузер в терминале
 		#	input-remapper	#	Мощный инструмент для переназначения клавиш джойстика под Wayland/Niri
-		#	inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
+		#	inputs.noctalia.packages.${system}.default
 		#	jstest-gtk	#	Графический интерфейс для калибровки и проверки кнопок геймпада
 		#	libinput	#	инструмент для работы с устройствами ввода
 		#	nautilus	#	файловый менеджер
 		#	nwg-clipman	#	буфер обмена с пред просмотром
 		#	telegram-desktop	#	мессенджер
 		# (xwayland-satellite.overrideAttrs (oldAttrs: rec {
+		# }))
 		# alacritty	#	эмулятор терминала
 		# anyrun	#	запуск программ
 		# candy-icons
 		# clash-nyanpasu	#	vpn
 		# clashtui	#	vpn
 		# clipse	#	история буфера обмена
+		# colloid-icon-theme
 		# copyq	#	буфер обмена
 		# epiphany	# Графический минималистичный браузер
 		# flat-remix-icon-theme
 		# flclash	#	vpn
 		# ghostty	#	эмулятор терминала
 		# gpu-screen-recorder	#	запись видео с экрана
+		# hyprpicker	#	пикер цвета
+		# impala # сетевые подключения
 		# input-leap	#	совместное использование компа
+		# inputs.hyprkcs.packages.${system}.default	#	визуальная клавиатура
+		# inputs.nuhxboard.packages.${system}.default	#	визуальная клавиатура
 		# lapce	#	текстовый редактор
 		# links2	# Еще один легкий текстовый браузер (с поддержкой графики)
 		# mission-center	#
@@ -165,21 +175,26 @@
 		# nushell	#	командная оболочка (аля bash)
 		# opensnitch-ui	#
 		# papirus-maia-icon-theme
+		# qogir-icon-theme
+		# qt5.qtgraphicaleffects
+		# qt6.qt5compat
+		# qt6.qtdeclarative
+		# qt6.qtwayland
 		# qutebrowser	# Браузер с Vim-управлением
+		# tela-icon-theme
 		# thunar	#	файловый менеджер
+		# tmux	#	консольный мультиплексор терминала
 		# translate-shell	#	переводчик консольный
 		# w3m	# Консольный текстовый браузер
 		# warp	#	передача файлов
 		# wayfarer	#	запись видео с экрана
-		# wev	# wayland event viewer	события wayland
 		# weylus	#	для рисования мышкой
+		# winboat	#	windows приложения
 		# wofi	#	запуск программ
 		# xwayland-satellite	#	xwayland для wayland без root
 		# ydotool	#	эмуляция мышки и клавы
-		# }))
-		(appimage-run.override { extraPkgs = pkgs: [ pkgs.libepoxy ]; })
-		(libinput.override { eventGUISupport = true; })	#	инструмент для работы с устройствами ввода
-		_7zz-rar	#	архивато rar
+		# zellij	#	консольный мультиплексор терминала
+		#inputs.xwayland-satellite.packages.${system}.default	# xwayland для wayland без root
 		adw-gtk3	#
 		adwaita-icon-theme
 		adwaita-qt	#
@@ -195,10 +210,10 @@
 		btop	#	диспечер процессов
 		clash-verge-rev	#	vpn
 		cliphist	#	история буфера обмена
-		# colloid-icon-theme
-		ctop	#	для работы с docker
 		cmus	#	аудио плеер
+		ctop	#	для работы с docker
 		dbeaver-bin	#	подключаться к базам данных
+		ddcutil	#	для изменения настроек монитора
 		desktop-file-utils	# помощник для .desktop
 		devenv	#	среда разработки в папке
 		direnv	#	перменные окружения в директории
@@ -216,34 +231,37 @@
 		foot	#	эмулятор терминала
 		fuzzel	#	запуск программ
 		fzf	#	лейзи поиск
+		gamescope	#	мини wayland для запуска игр
+		gcc	#	компилятор для c
 		gifski	#	конвертор видео и тд
 		gimp	#	редактор картинок
 		gost	#
 		grim	#
 		helix	#	редактор кода в терминале
 		htop	#	диспечер процессов
-		hyprpicker	#	заблокированный экран
 		imagemagick	#	редактор картинок
-		impala # сетевые подключения
 		imv	#	просмотр картинок
-		inputs.fresh.packages.${pkgs.stdenv.hostPlatform.system}.default	#	редактор кода в терминале
-		inputs.noctalia-v4.packages.${pkgs.stdenv.hostPlatform.system}.default	#	панельки
-		inputs.noctalia-v5.packages.${pkgs.stdenv.hostPlatform.system}.default	#	панель
-		#inputs.xwayland-satellite.packages.${pkgs.stdenv.hostPlatform.system}.default	# xwayland для wayland без root
+		inputs.fresh.packages.${system}.default	#	редактор кода в терминале
+		inputs.noctalia-v4.packages.${system}.default	#	панельки
+		inputs.noctalia-v5.packages.${system}.default	#	панель
+		inputs.telegram.legacyPackages.${system}.telegram-desktop	#	мессенджер
+		# handy	#	голосовой ввод
 		jq	#
 		kanagawa-icon-theme
 		kdePackages.dolphin	#	файловый менеджер
 		kdePackages.kate	#	текстовый редактор
 		kdePackages.konsole	#	эмулятор терминала
+		# kdePackages.kio-extras
+		keyboard-layout-editor	#	просмотр раскладки клавиатуры (все 4 уровня)
 		kitty	#	эмулятор терминала
-    kitty.terminfo	#	для kitty
 		lazydocker	#	для работы с docker
 		lazygit	#	для работы с git
 		lazyjournal	#	для работы journalctl
 		libgnomekbd	#	клавиатура
+		libxkbcommon	#	для раскладок клавиатуры
 		linuxConsoleTools	#
 		lnav	#
-		loupe	#
+		loupe	#	просмотр картинок
 		lxappearance	#	GUI для просмотра тем
 		lxqt.lxqt-policykit	#
 		micro	#	текстовый редактор из терминала
@@ -255,10 +273,10 @@
 		neovim	#	редактор кода в терминале
 		networkmanagerapplet	#	сетевые настройки
 		nload	#	трафик сети
-		nsxiv	#	просмотре картинок
+		nsxiv	#	просмотр картинок
 		numix-icon-theme-square
 		nwg-look	#	GUI для просмотра тем
-		onboard	#	клавиатура
+		onboard	#	вирутаульная клавиатура
 		opencode	#	ии
 		p7zip	#	архиватор
 		pamixer	#	управление звуком в консоли (выводит информацию)
@@ -268,15 +286,9 @@
 		perf	# cli для анализа производительности
 		playerctl	#	управление плеерами в консоли
 		pulsemixer	#	управление звуком в консоли
-		pulsemixer	#	управление звуком в консоли
 		python3
 		python3Packages.pygobject3
 		qjournalctl	#	journal gui
-		# qogir-icon-theme
-		# qt5.qtgraphicaleffects
-		# qt6.qt5compat
-		# qt6.qtdeclarative
-		# qt6.qtwayland
 		quickshell	#	создание панелек
 		rclone	#	монтирование удаленных каталогов в системе
 		ripdrag	#	перетаскивание файлов в терминале
@@ -289,30 +301,26 @@
 		squeekboard	#	клавиатура
 		sshfs	#	монтирование удаленных каталогов
 		superfile	#	файловый менеджер в терминале
-		swayimg #	просмотр изображений
-		# tela-icon-theme
+		swayimg #	просмотр картинок
 		television	#	для поиска
 		termshark	#	анализатор трафика сети
 		tesseract	#	распознавание текста на картинках
 		tldr	#	вывод в консоль справки по командам (man)
-		tmux	#	консольный мультиплексор терминала
 		tree	#	вывод в консоль содержимое папки как дерево
 		vlc	#	видео проигрыватель
+		wev	# wayland event viewer события wayland
 		wf-recorder	#	запись видео с экрана
 		wifitui	#	сетевые настройки
-		# winboat	#	windows приложения
 		wiremix	#	управление звуком
 		wl-clipboard	#	буфер обмена
 		wlrctl	#	управление звуком
-		wtype	#	эмулятор нажатия клавиш
 		wvkbd	#	клавиатура
 		xcursor-viewer	#	просмотр курсоров
 		xdg-desktop-portal	#	портал для приложений
 		xplr	#	файловый менеджер в терминале
 		zbar	#	сканирования и расшифровки штрих-кодов и QR-кодов
 		zed-editor	#	редактор кода
-		zellij	#	консольный мультиплексор терминала
 		zoxide	#	быстрый переход по папкам, в которых был раньше чаще
-		gcc	#	компилятор для c
+    kitty.terminfo	#	для kitty
 	];
 }

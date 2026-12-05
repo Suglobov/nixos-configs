@@ -8,11 +8,13 @@ input {
 
 	keyboard {
 		xkb {
-			layout "us,ru"
-			// layout "universal_en,universal_ru"
-			// layout "mylayouts,mylayouts"
-			// variant "us_first,ru_first"
-			options "grp:caps_toggle"
+			// Свои раскладки: mylayouts(us) и mylayouts(ru), уровни 3/4 описаны в
+			// ~/.config/xkb/symbols/mylayouts (AltGr / AltGr+Shift)
+			layout "mylayouts,mylayouts"
+			variant "us,ru"
+			options "grp:caps_toggle,lv3:ralt_switch,lv5:rwin_switch_lock,lv5:rctrl_switch"
+			// layout "us,ru"
+			// variant "altgr-intl,altgr-intl"
 		}
 		track-layout "window"
 		numlock

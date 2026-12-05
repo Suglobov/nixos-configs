@@ -20,6 +20,9 @@ inode/directory=org.kde.dolphin.desktop;
 inode/mount-point=org.kde.dolphin.desktop;
 x-scheme-handler/clash-nyanpasu=clash-nyanpasu-handler.desktop
 application/msword=google-chrome.desktop
+x-scheme-handler/tg=org.telegram.desktop.desktop
+x-scheme-handler/tonsite=org.telegram.desktop.desktop
+x-scheme-handler/ton=org.telegram.desktop.desktop
 
 [Added Associations]
 application/vnd.microsoft.portable-executable=ru.linux_gaming.PortProton.desktop;
@@ -28,3 +31,6 @@ application/x-msdownload=ru.linux_gaming.PortProton.desktop;
 x-scheme-handler/clash=clash-verge.desktop;
 x-scheme-handler/clash-verge=clash-verge.desktop;
 application/msword=google-chrome.desktop;
+x-scheme-handler/tg=org.telegram.desktop.desktop;
+x-scheme-handler/tonsite=org.telegram.desktop.desktop;
+x-scheme-handler/ton=org.telegram.desktop.desktop;

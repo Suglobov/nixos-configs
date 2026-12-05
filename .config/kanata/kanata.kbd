@@ -2,10 +2,10 @@
 	process-unmapped-keys	yes
 	log-layer-changes	yes
 	linux-continue-if-no-devs-found yes
+	danger-enable-cmd yes
 	;;	Чем	завершать	hex-код:	space	или	enter
 	;;	linux-unicode-termination	enter
 )
-
 (defsrc
 	esc		f1		f2		f3	f4	f5	f6	f7	f8	f9	f10	f11	f12
 	grv		1			2			3		4		5		6		7		8		9		0		-		=		bspc
@@ -14,43 +14,46 @@
 	lsft	z			x			c		v		b		n		m		,		.		/		rsft
 	lctl	lmet	lalt				spc			ralt	rmet	cmp		rctl
 )
-
 (defvar
-	tap-time	150
-	hold-time	200
+	tap-time	200
+	hold-time	300
 )
-
-(defalias
-	;;	Левая	рука
-	;; a	(tap-hold	$tap-time	$hold-time	a	lsft)	;;	a	→	Shift
-	;; s	(tap-hold	$tap-time	$hold-time	s	lctl)	;;	s	→	Ctrl
-	;; d	(tap-hold	$tap-time	$hold-time	d	lalt)	;;	d	→	Alt
-	;; f	(tap-hold	$tap-time	$hold-time	f	lmet)	;;	f	→	Super
-	;;	Правая	рука	(зеркально)
-	;; j	(tap-hold	$tap-time	$hold-time	j	rmet)	;;	j	→	Super
-	;; k	(tap-hold	$tap-time	$hold-time	k	ralt)	;;	k	→	Alt
-	;;	l	(tap-hold	$tap-time	$hold-time	l	rctl)	;;	l	→	Ctrl
-	;; ;	(tap-hold	$tap-time	$hold-time	;	rsft)	;;	;	→	Shift
-	th-l	(tap-hold	$tap-time	$hold-time	l	rctl)	;;	l	→	Ctrl
-
-	;;	в	base:	1	тап	=	`,	2	тапа	=	войти	в	ru
-	;; grv-dance-to-ru-exp	(tap-dance	200	(
-	;; 	grv
-	;; 	(layer-switch	ru)
-	;; ))
-	;; ;;	в	ru:	1	тап	=	ничего,	2	тапа	=	выход	в	base
-	;; grv-dance-to-base	(tap-dance	200	(
-	;; 	grv
-	;; 	(layer-switch	base)
-	;; ))
-)
-
 (defoverrides
 	(homepage)	(esc)
 	(power)	(del)
 	(sleep)	(del)
 )
+(defalias
+	;;	home row mods left
+	hrm_lmet	(tap-hold	$tap-time	$hold-time	g	lmet)
+	hrm_lmet2	(tap-hold	$tap-time	$hold-time	h	lmet)
+	;; hrm_lalt	(tap-hold	$tap-time	$hold-time	s	lalt)
+	;; hrm_lsft	(tap-hold	$tap-time	$hold-time	d	lsft)
+	hrm_lctrl	(tap-hold	$tap-time	$hold-time	f	lctl)
+	hrm_lctrl2	(tap-hold	$tap-time	$hold-time	j	lctl)
+	;;	home row mods right
+	;; hrm_rctrl	(tap-hold	$tap-time	$hold-time	j	rctl)
+	;; hrm_rsft	(tap-hold	$tap-time	$hold-time	k	rsft)
+	th-l	(tap-hold	$tap-time	$hold-time	l	ralt)
+	;; hrm_rmet	(tap-hold	$tap-time	$hold-time	h	rmet)
+)
+(deflayermap	(base)
+	(template-expand	padlock-bindings)
+	;; lctl	caps
+	;; lsft	lctl
+	;; caps	tab
+	;; tab	caps
+	lctl	caps
+	lsft	lctl
+	caps	lsft
 
+	;; f	@hrm_lctrl
+	;; j	@hrm_lctrl2
+	;; g	@hrm_lmet
+	;; h	@hrm_lmet2
+	;;	тап	—	нажатие,	держишь	—	слой
+	;; rmet	(tap-hold	$tap-time	$hold-time	rmet	(layer-while-held	symbols))
+)
 (defchords
 	padlock-fix
 	30
@@ -58,131 +61,55 @@
 	(l)	@th-l
 	(lmet	l)	del
 )
-
 (deftemplate	padlock-bindings	()
 	lmet	(chord	padlock-fix	lmet)
 	l	(chord	padlock-fix	l)
 )
+;; (deflayermap (symbols)
+;; 	2 (cmd wtype @)
 
-;; (defchords
-;; 	ru-exp
-;; 	60
-;; 	(q)	q	(w)	w	(e)	e	(r)	r
-;; 	(a)	a	(s)	s	(d)	d	(f)	f
-;; 	(z)	z	(x)	x	(c)	c	(v)	v
-;; 	(q	w)	f
-;; 	(q	e)	,
-;; 	(q	r)	d
-;; 	(q	s)	u
-;; 	(q	d)	l
-;; 	(q	f)	t
-;; 	(q	w	e)	grv
-;; 	(q	v)	;
-;; 	(a	e)	p
-;; 	(a	r)	b
-;; 	(a	s)	q
-;; 	(a	d)	r
-;; 	(a	f)	k
-;; 	(a	c)	v
-;; 	(a	v)	y
-;; 	(z	d)	j
-;; 	(z	f)	g
-;; 	(z	x)	h
-;; 	(z	c)	c
-;; 	(z	v)	n
-;; 	(w	e)	e
-;; 	(w	r)	a
-;; 	(w	d)	[
-;; 	(w	f)	w
-;; 	(w	v)	x
-;; 	(s	d)	i
-;; 	(s	f)	o
-;; 	(s	c)	]
-;; 	(s	v)	s
-;; 	(x	c)	m
-;; 	(x	c	v)	'
-;; 	(w	e	r)	.
-;; 	(s	d	f)	z
+;; 	[ (fork (cmd wtype [) (cmd wtype {) (lsft rsft))
+;; 	] (fork (cmd wtype ]) (cmd wtype }) (lsft rsft))
+;; 	; (fork (cmd wtype ;) (cmd wtype :) (lsft rsft))
+;; 	' (fork (cmd wtype ') (cmd wtype r#"""#) (lsft rsft))
+
+;; 	, (fork (cmd wtype ,) (cmd wtype <) (lsft rsft))
+;; 	. (fork (cmd wtype .) (cmd wtype >) (lsft rsft))
+;; 	/ (fork (cmd wtype ?) (cmd wtype ?) (lsft rsft))
 ;; )
+;; (deflayermap	(num)
+;; 	;; lmet	(chord	padlock-fix	lmet)
+;; 	;; l	(chord	padlock-fix	l)
+;; 	spc	0
+;; 	m	1
+;; 	,	2
+;; 	.	3
+;; 	j	4
+;; 	k	5
+;; 	l	6
+;; 	u	7
+;; 	i	8
+;; 	o	9
+;; )
+;; (deflayermap	(nav)
+;; 	;; lmet	(chord	padlock-fix	lmet)
+;; 	;; l	(chord	padlock-fix	l)
 
-(deflayermap	(base)
-	(template-expand	padlock-bindings)
-	;;	a	@a
-	;;	s	@s
-	;;	d	@d
-	;;	f	@f
-	;;	j	@j
-	;;	k	@k
-	;;	l	@l
-	;;	;	@;
+;; 	h	left
+;; 	j	down
+;; 	k	up
+;; 	l	right
+;; 	n	home
+;; 	m	pgdn
+;; 	,	pgup
+;; 	.	end
 
-	;;	тап	—	нажатие,	держишь	—	слой	nav
-	ralt	(tap-hold	$tap-time	$hold-time	ralt	(layer-while-held	nav))
-	;; grv	(tap-hold	$tap-time	$hold-time	grv	(layer-while-held	num))
-	;; grv	(tap-hold	$tap-time	$hold-time	@grv-dance	(layer-while-held	num))
-	;; grv (tap-dance	200	(
-	;; 	grv
-	;; 	(layer-toggle	ru)
-	;; ))
-
-	;; grv	@grv-dance-to-ru-exp
-)
-
-(deflayermap	(num)
-	;; lmet	(chord	padlock-fix	lmet)
-	;; l	(chord	padlock-fix	l)
-
-	spc	0
-	m	1
-	,	2
-	.	3
-	j	4
-	k	5
-	l	6
-	u	7
-	i	8
-	o	9
-)
-
-(deflayermap	(nav)
-	;; lmet	(chord	padlock-fix	lmet)
-	;; l	(chord	padlock-fix	l)
-
-	h	left
-	j	down
-	k	up
-	l	right
-	n	home
-	m	pgdn
-	,	pgup
-	.	end
-
-	a	left
-	s	down
-	d	up
-	f	right
-	z	home
-	c	pgup
-	x	pgdn
-	v	end
-)
-
-;; (deflayermap	(ru)
-;; 	grv	@grv-dance-to-base
-
-;; 	lmet	(chord	padlock-fix	lmet)
-;; 	l	(chord	padlock-fix	l)
-
-;; 	q	(chord	ru-exp	q)
-;; 	w	(chord	ru-exp	w)
-;; 	e	(chord	ru-exp	e)
-;; 	r	(chord	ru-exp	r)
-;; 	a	(chord	ru-exp	a)
-;; 	s	(chord	ru-exp	s)
-;; 	d	(chord	ru-exp	d)
-;; 	f	(chord	ru-exp	f)
-;; 	z	(chord	ru-exp	z)
-;; 	x	(chord	ru-exp	x)
-;; 	c	(chord	ru-exp	c)
-;; 	v	(chord	ru-exp	v)
+;; 	a	left
+;; 	s	down
+;; 	d	up
+;; 	f	right
+;; 	z	home
+;; 	c	pgup
+;; 	x	pgdn
+;; 	v	end
 ;; )

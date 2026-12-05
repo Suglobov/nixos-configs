@@ -24,6 +24,7 @@ window-rule {
 window-rule {
 	match app-id="code"
 	match app-id="google-chrome"
+	// match app-id="clash-verge"
 	default-column-width { proportion 1.0; }
 	default-window-height { proportion 1.0; }
 }
@@ -37,7 +38,7 @@ window-rule {
 //     match is-floating=true
 // }
 window-rule {
-	match title="Heroes of the storm"
+	match title="Heroes of the Storm"
 	match title="PortProton"
 	match title="Battle.net"
 	match title="Authentication Required"

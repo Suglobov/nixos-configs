@@ -1,9 +1,9 @@
 // niri msg action
 binds {
-	Mod+2 { spawn-sh "cliphist list | sed -n '2p' | cliphist decode | wl-copy && sleep 0.1 && wtype -M ctrl v -m ctrl"; }
-	Mod+3 { spawn-sh "cliphist list | sed -n '3p' | cliphist decode | wl-copy && sleep 0.1 && wtype -M ctrl v -m ctrl"; }
-	Mod+4 { spawn-sh "cliphist list | sed -n '4p' | cliphist decode | wl-copy && sleep 0.1 && wtype -M ctrl v -m ctrl"; }
-	Mod+5 { spawn-sh "cliphist list | sed -n '5p' | cliphist decode | wl-copy && sleep 0.1 && wtype -M ctrl v -m ctrl"; }
+	// Mod+2 { spawn-sh "cliphist list | sed -n '2p' | cliphist decode | wl-copy && sleep 0.1 && wtype -M ctrl v -m ctrl"; }
+	// Mod+3 { spawn-sh "cliphist list | sed -n '3p' | cliphist decode | wl-copy && sleep 0.1 && wtype -M ctrl v -m ctrl"; }
+	// Mod+4 { spawn-sh "cliphist list | sed -n '4p' | cliphist decode | wl-copy && sleep 0.1 && wtype -M ctrl v -m ctrl"; }
+	// Mod+5 { spawn-sh "cliphist list | sed -n '5p' | cliphist decode | wl-copy && sleep 0.1 && wtype -M ctrl v -m ctrl"; }
 
 	Mod+Alt+V { spawn-sh "noctalia-shell ipc call plugin:clipper toggle"; }
 	Mod+V hotkey-overlay-title="Run walker clipboard" { spawn-sh "walker -m clipboard"; }
@@ -202,6 +202,6 @@ binds {
 
 	// Powers off the monitors. To turn them back on, do any input like
 	// moving the mouse or pressing any other key.
-	Mod+Shift+P { power-off-monitors; }
-	Mod+Shift+O { power-off-monitors; }
+	// Mod+Shift+P { power-off-monitors; }
+	// Mod+Shift+O { power-off-monitors; }
 }

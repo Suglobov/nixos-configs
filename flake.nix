@@ -5,35 +5,36 @@
 	inputs = {
 		nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 		nix-flatpak.url = "github:gmodena/nix-flatpak";
+		home-manager.url = "github:nix-community/home-manager/master";
+		home-manager.inputs.nixpkgs.follows = "nixpkgs";
 		noctalia-v5.url = "github:noctalia-dev/noctalia/main";
 		noctalia-v4.url = "github:noctalia-dev/noctalia/legacy-v4";
-		noctalia = {
-			url = "github:noctalia-dev/noctalia-shell/main";
-			inputs.nixpkgs.follows = "nixpkgs";
-		};
-		home-manager = {
-			url = "github:nix-community/home-manager/master";
-			inputs.nixpkgs.follows = "nixpkgs";
-		};
 		fresh.url = "github:sinelaw/fresh";
-
 		elephant.url = "github:abenz1267/elephant/23f37238367355cf46843015ad5e94706200176a";
 		walker.url = "github:abenz1267/walker/42b3ed88abf50bc52638fb2835b7f17e3ea3ac4c";
 		walker.inputs.elephant.follows = "elephant";
-
 		niri.url = "git+file:///mnt/data/programs/niri";
 		niri.inputs.nixpkgs.follows = "nixpkgs";
+		telegram.url = "github:NixOS/nixpkgs/nixos-unstable";
+		luciole.url = "github:noctalia-dev/luciole";
+
+		# hyprkcs.url = "git+ssh://git@github.com/kosa12/hyprKCS.git";
+		# nuhxboard.url = "git+ssh://git@github.com/justDeeevin/NuhxBoard.git";
 	};
 
 	outputs = {
 		self,
 		nixpkgs,
-		noctalia,
+		# noctalia,
 		noctalia-v4,
 		noctalia-v5,
 		home-manager,
 		nix-flatpak,
-		fresh,
+		# fresh,
+		telegram,
+		luciole,
+		# hyprkcs,
+		# nuhxboard,
 		...
 	}@inputs:
 	let

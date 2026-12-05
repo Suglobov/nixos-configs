@@ -9,7 +9,7 @@ PanelWindow {
 	required property var screenData
 	screen: screenData
 
-	property int panelHeight: 31
+	property int panelHeight: 25
 
 	// WlrLayershell.layer: WlrLayer.Overlay
 	WlrLayershell.layer: WlrLayer.Top

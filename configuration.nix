@@ -15,7 +15,22 @@
 		# ./modules/zapret.nix
 	];
 
-	nix.settings.experimental-features = [ "nix-command" "flakes" ];
+	nix.settings = {
+		auto-optimise-store = true;
+		experimental-features = [ "nix-command" "flakes" ];
+		substituters = [
+			"https://cache.nixos.org"
+			"https://nix-community.cachix.org"
+			"https://noctalia.cachix.org"
+			"https://cache.manic.systems"
+		];
+		trusted-public-keys = [
+			"cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
+			"nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
+			"noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+			"cache.manic.systems-1:s6OZanN8Us8vRi0jVivP3qlMn0cYHBjBALKrNe5nH8s="
+		];
+	};
 
 	boot.loader.systemd-boot.enable = true;
 	boot.loader.efi.canTouchEfiVariables = true;
@@ -30,9 +45,12 @@
 	boot.kernelParams = [
 		"usbcore.autosuspend=-1"
 		"i915.enable_psr=0"
-		"i915.enable_dc=0"	#	ОТКЛЮЧАЕМ DISPLAY C-STATES
-		"i915.enable_fbc=0"	#	ОТКЛЮЧАЕМ FRAME BUFFER COMPRESSIONa
-		"i915.enable_rc6=0"	#	ОТКЛЮЧАЕМ RC6 (фикс зависаний Intel при выключенных экранах)
+		"i915.enable_dc=0"
+		"i915.enable_fbc=0"
+		"i915.enable_guc=0"
+		"i915.enable_ips=0"
+		"i915.disable_power_well=1"
+		"drm_kms_helper.poll=0"
 		"intel_idle.max_cstate=1"
 	];
 
@@ -62,10 +80,9 @@
 		dates = "weekly";
 		options = "--delete-older-than 7d"; # Удаляет сборки старше 7 дней
 	};
-	nix.settings.auto-optimise-store = true;
 
 	# Define a user account. Don't forget to set a password with ‘passwd’.
-		users.users.${username} = {
+	users.users.${username} = {
 		isNormalUser = true;
 		description = username;
 		home = "/home/${username}";
@@ -83,12 +100,13 @@
 			"wheel"
 			"ydotool"
 			"lenovoctl"
+			"i2c"
 		];
-		packages = with pkgs; [ msr-tools ];
 		shell = pkgs.fish;
 	};
 
 	nixpkgs.config.allowUnfree = true;
+	nixpkgs.config.allowDeprecatedx86_64Darwin = true;
 
 	fonts.packages = with pkgs; [
 		nerd-fonts.jetbrains-mono
