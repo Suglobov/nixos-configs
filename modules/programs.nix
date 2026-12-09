@@ -26,9 +26,13 @@
 		# QS_ICON_THEME = "Tela";
 	};
 
-	imports = [ inputs.luciole.nixosModules.default ];
+	imports = [
+		inputs.luciole.nixosModules.default
+		inputs.umbriel.nixosModules.default
+	];
 
 	programs.luciole.enable = true;
+	programs.umbriel.enable = true;
 	programs.niri.enable = true;
 	programs.fish.enable = true;
 	programs.hyprlock.enable = true;

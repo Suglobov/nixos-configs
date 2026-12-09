@@ -3,6 +3,7 @@
 	imports = [
 		./home/symlinks.nix
 		./home/programs.nix
+		./home/flatpak.nix
 		./home/services.nix
 	];
 

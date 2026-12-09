@@ -46,12 +46,12 @@
 		"usbcore.autosuspend=-1"
 		"i915.enable_psr=0"
 		"i915.enable_dc=0"
-		"i915.enable_fbc=0"
+		# "i915.enable_fbc=0"
 		"i915.enable_guc=0"
 		"i915.enable_ips=0"
 		"i915.disable_power_well=1"
 		"drm_kms_helper.poll=0"
-		"intel_idle.max_cstate=1"
+		"intel_idle.max_cstate=4"
 	];
 
 	# Аппаратный watchdog: при зависании система сама перезагрузится (вместо ручного power-off)
@@ -68,6 +68,17 @@
 	systemd.tmpfiles.rules = [
 		"d /mnt/data 0755 ${username} users - -"
 	];
+	fileSystems."/home/${username}/.local/share/flatpak" = {
+		device = "/mnt/data/flatpak/.local/share/flatpak";
+		fsType = "none";
+		options = [ "bind" "nofail" ];
+	};
+
+	fileSystems."/home/${username}/.var/app" = {
+		device = "/mnt/data/flatpak/.var/app";
+		fsType = "none";
+		options = [ "bind" "nofail" ];
+	};
 
 	zramSwap = {
 		enable = true;

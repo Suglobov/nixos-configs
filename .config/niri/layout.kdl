@@ -26,9 +26,10 @@ layout {
 		// off
 		width 2
 		//active-color "#7fc8ff"
-		// active-color "#ffff00"
 		urgent-color "#ff0000"
-		active-gradient from="#ffff00" to="#00ff00" angle=90 relative-to="workspace-view"
+
+		active-color "#ff00ff"
+		// active-gradient from="#ffff00" to="#00ff00" angle=90 relative-to="workspace-view"
 		// active-gradient from="#fcf1e5" to="#f99006" angle=90 relative-to="workspace-view"
 		// inactive-gradient from="#d5d5d5" to="#151515" angle=90 relative-to="workspace-view"
 	}

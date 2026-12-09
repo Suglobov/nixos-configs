@@ -4,6 +4,8 @@
 
 	inputs = {
 		nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+		nixpkgs-fresh.url = "github:NixOS/nixpkgs/nixos-unstable";
+
 		nix-flatpak.url = "github:gmodena/nix-flatpak";
 		home-manager.url = "github:nix-community/home-manager/master";
 		home-manager.inputs.nixpkgs.follows = "nixpkgs";
@@ -15,8 +17,10 @@
 		walker.inputs.elephant.follows = "elephant";
 		niri.url = "git+file:///mnt/data/programs/niri";
 		niri.inputs.nixpkgs.follows = "nixpkgs";
-		telegram.url = "github:NixOS/nixpkgs/nixos-unstable";
 		luciole.url = "github:noctalia-dev/luciole";
+		umbriel.url = "github:noctalia-dev/umbriel";
+		nixdatifier.url = "github:Muddyblack/nixdatifier";
+
 
 		# hyprkcs.url = "git+ssh://git@github.com/kosa12/hyprKCS.git";
 		# nuhxboard.url = "git+ssh://git@github.com/justDeeevin/NuhxBoard.git";
@@ -25,14 +29,15 @@
 	outputs = {
 		self,
 		nixpkgs,
-		# noctalia,
-		noctalia-v4,
-		noctalia-v5,
+		nixpkgs-fresh,
 		home-manager,
 		nix-flatpak,
-		# fresh,
-		telegram,
+		noctalia-v4,
+		noctalia-v5,
+		fresh,
 		luciole,
+		umbriel,
+		nixdatifier,
 		# hyprkcs,
 		# nuhxboard,
 		...

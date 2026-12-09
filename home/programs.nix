@@ -2,85 +2,24 @@
 let
   # Сохраняем архитектуру в короткую переменную
   system = pkgs.stdenv.hostPlatform.system;
+	# nixpkgs-fresh = inputs.nixpkgs-fresh.legacyPackages.${pkgs.stdenv.hostPlatform.system};
+	nixpkgs-fresh = import inputs.nixpkgs-fresh {
+    inherit system;
+    config.allowUnfree = true;
+  };
 in
 {
-	services.flatpak = {
-		enable = true;
-		uninstallUnmanaged = false;
-		remotes = [{
-			name = "flathub";
-			location = "https://flathub.org/repo/flathub.flatpakrepo";
-		}];
-		packages = [
-			"app.zen_browser.zen"	#	браузер
-			# "com.adobe.Flash-Player-Projector"	#	открывать swf файлы
-			# "com.github.marhkb.Pods"	#	для docker
-			# "com.github.sdv43.whaler"	#	для docker
-			# "com.github.taiko2k.tauonmb"	#	аудио плеер
-			"com.github.tchx84.Flatseal"	#	настройки flatpack
-			# "com.ktechpit.typingmaster"	#	клавиатурный тренажер
-			# "com.rcloneui.RcloneUI"	#	для rclone
-			# "com.sublimehq.SublimeText"	#	редактор кода
-			"com.valvesoftware.Steam"	#	игры
-			# "io.github.cmus.cmus"	#	аудио плеер
-			"io.github.flattool.Warehouse"	#	управление пакетами flatpack
-			"io.github.plrigaux.sysd-manager"	#	systemd manager
-			# "no.bragefuglseth.Keypunch"	#	клавиатурный тренажер
-			# "no.mifi.losslesscut"	#	обрезать видео
-			# "org.clementine_player.Clementine"	#	аудио плеер
-			"org.gnome.Logs"	#	journal gui
-			# "org.gnome.Lollypop"	#	аудио плеер
-			# "org.kde.kruler"	#	экранная линейка
-			# "org.kde.ktouch"	#	клавиатурный тренажер
-			# "org.pipewire.Helvum"	#	для PipeWire
-			# "org.rncbc.qpwgraph"	#	для PipeWire
-			# "org.telegram.desktop"	#	мессенджер
-			# "org.vinegarhq.Sober"	#	roblax
-			# "org.xfce.mousepad"	#	текстовый редактор
-			# "page.codeberg.JakobDev.jdSystemMonitor"	#	системный монитор
-			"rs.ruffle.Ruffle"	#	открывать swf файлы
-			"ru.linux_gaming.PortProton"	#	запуск игра в linux
-			# "space.bigrat.mocktail"	#	roblax
-			# "io.github.alamahant.Jasmine"	# запускатель сайтов и сессий
-			"im.fluffychat.Fluffychat"	# matrix чат
-			"org.mozilla.thunderbird_esr"	# matrix чат
-			"io.github.quotient_im.Quaternion"	# matrix чат
-			# "com.dec05eba.gpu_screen_recorder"	#	запись видео с экрана
-			# "com.github.dail8859.NotepadNext"	#	текстовый редактор
-			# "com.obsproject.Studio"	#	запись видео с экрана
-			# "io.frama.editide.editide"	#	текстовый редактор
-			# "io.github.seadve.Kooha"	#	запись видео с экрана
-			# "org.gnome.design.IconLibrary"	#	иконки
-			# "org.gnome.gitlab.wwarner.Solitaire"	#	игры
-			# "org.kde.dolphin"	#	файловый менеджер (xdg-open не открывает)
-			# "org.kde.kate"	#	текстовый редактор
-			# "org.kde.kwrite"	#	текстовый редактор
-			# "org.notepadng.Notepadng"	#	текстовый редактор
-			"io.github.Qalculate.qalculate-qt"	#	калькулятор
-			# "net.imaginaryinfinity.Squiid"	#	калькулятор
-			# "net.codelogistics.clicker"	#	кликер
-		];
-		overrides.settings = {
-			global = {
-				Environment = {
-					XCURSOR_THEME = "Banana";
-					XCURSOR_SIZE = "60";
-					#	XCURSOR_PATH = "/run/host/user-share/icons:/run/host/share/icons:~/.icons";
-					TZ = "Europe/Moscow";
-				};
-				Context.filesystems = [
-					"~/.icons:ro"
-					#	"/run/current-system/sw/share/icons:ro"
-					#	"xdg-config/gtk-3.0:ro"
-					#	"xdg-config/gtk-4.0:ro"
-				];
-			};
-		};
-	};
+	imports = [ inputs.nixdatifier.homeManagerModules.default ];
+
+  programs.nixdatifier = {
+    enable = true;
+    # autostart = true; # default: true, starts in tray at login
+    # ui = false; # command line only
+  };
 
 	programs.chromium = {
 		enable = true;
-		package = (config.lib.nixGL.wrap pkgs.google-chrome);
+		package = (config.lib.nixGL.wrap nixpkgs-fresh.google-chrome);
 		commandLineArgs = [
 			"--ozone-platform-hint=wayland"
 			"--enable-features=WaylandWindowDecorations"
@@ -201,14 +140,14 @@ in
 		bat	#	вывод в консоль содержимое файла (cat)
 		beauty-line-icon-theme
 		bemenu	#	запуск программ
-		bottom	#	диспечер процессов (btm)
+		# bottom	#	диспечер процессов (btm)
 		bpftrace	#	высокоуровневый язык и инструмент динамической трассировки для ядра Linux, использующий технологию eBPF
 		brightnessctl	#	управление яркостью
 		broot	#	файловый менеджер в терминале
-		browsh	#	браузер в терминале
+		# browsh	#	браузер в терминале
 		browsr	#	файловый менеджер в терминале
 		btop	#	диспечер процессов
-		clash-verge-rev	#	vpn
+		# clash-verge-rev	#	vpn
 		cliphist	#	история буфера обмена
 		cmus	#	аудио плеер
 		ctop	#	для работы с docker
@@ -219,7 +158,7 @@ in
 		direnv	#	перменные окружения в директории
 		duf	#	свободное место на диске
 		dust	#	свободное место на диске
-		dysk	#	свободное место на диске
+		# dysk	#	свободное место на диске
 		easyeffects	#	аудио настройки
 		evtest	#	Консольная утилита для проверки системных событий ввода (evdev)
 		eza	#	аналог ls
@@ -235,16 +174,17 @@ in
 		gcc	#	компилятор для c
 		gifski	#	конвертор видео и тд
 		gimp	#	редактор картинок
-		gost	#
+		# gost	#
 		grim	#
-		helix	#	редактор кода в терминале
-		htop	#	диспечер процессов
+		# helix	#	редактор кода в терминале
+		# htop	#	диспечер процессов
 		imagemagick	#	редактор картинок
 		imv	#	просмотр картинок
 		inputs.fresh.packages.${system}.default	#	редактор кода в терминале
 		inputs.noctalia-v4.packages.${system}.default	#	панельки
 		inputs.noctalia-v5.packages.${system}.default	#	панель
-		inputs.telegram.legacyPackages.${system}.telegram-desktop	#	мессенджер
+		# nixpkgs-fresh.telegram-desktop	#	мессенджер
+		nixpkgs-fresh.clash-verge-rev	#	vpn
 		# handy	#	голосовой ввод
 		jq	#
 		kanagawa-icon-theme
@@ -264,7 +204,7 @@ in
 		loupe	#	просмотр картинок
 		lxappearance	#	GUI для просмотра тем
 		lxqt.lxqt-policykit	#
-		micro	#	текстовый редактор из терминала
+		# micro	#	текстовый редактор из терминала
 		mpv	#	видео проигрыватель
 		mpvpaper	#
 		navi	#	интеративные подсказки для терминала

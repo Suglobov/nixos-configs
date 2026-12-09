@@ -34,6 +34,10 @@ window-rule {
 	default-column-width { proportion 0.5; }
 	default-window-height { proportion 1.0; }
 }
+window-rule {
+	match app-id="steam"
+	open-floating false
+}
 // window-rule {
 //     match is-floating=true
 // }
@@ -59,10 +63,7 @@ window-rule {
 	match app-id="org.kde.kruler"
 	open-floating true
 }
-window-rule {
-	match app-id="steam"
-	open-floating false
-}
+
 
 // Work around WezTerm's initial configure bug
 // by setting an empty default-column-width.

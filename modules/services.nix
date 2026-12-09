@@ -40,6 +40,7 @@
 	services.power-profiles-daemon.enable = false;	#	управления питанием
 	services.dbus.enable = true;
 	services.udisks2.enable = true;
+	services.throttled.enable = true;
 
 	services.tlp = {	#	управления питанием
 		enable = true;

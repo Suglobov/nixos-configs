@@ -788,7 +788,7 @@
     },
     "wallpaper": {
         "automationEnabled": false,
-        "directory": "/mnt/data/Wallpapers",
+        "directory": "/home/eugeny/Pictures/Wallpapers",
         "enableMultiMonitorDirectories": false,
         "enabled": true,
         "favorites": [
